@@ -5,9 +5,11 @@ import SwiftUI
 struct ContentView: View {
     @State private var resultMessage = ""
     //@State private var players = ["Anton","Llewelyn","Carla","Carson","Ed","Wendell"]
-   @State private var animationTrigger = false
+    @State private var animationTrigger = false
     @State private var isDoneAnimating = true
-    enum Dice: Int, CaseIterable {
+    
+    enum Dice: Int, CaseIterable, Identifiable {
+            
         case four = 4
         case six = 6
         case eight = 8
@@ -16,6 +18,13 @@ struct ContentView: View {
         case twenty = 20
         case hunderd = 100
         
+        var id: Int {
+            return rawValue
+        }
+        var descripition: String {
+          return  "\(rawValue)-sided"
+        }
+
         func roll () -> Int {
             return Int.random(in: 1...self.rawValue)
         }
@@ -49,9 +58,8 @@ struct ContentView: View {
             
             LazyVGrid(columns: [GridItem(.adaptive(minimum:100))]) {
                 Group{
-                    ForEach(Dice.allCases, id: \.self) { dice in
-                        //Text("\(dice.rawValue)")
-                        Button("\(dice.rawValue)-sided") {
+                    ForEach(Dice.allCases) { dice in
+                        Button(dice.description) {
                             resultMessage = "You rolled a \(dice.roll()) on a \(dice.rawValue)-sided dice"
                             animationTrigger.toggle()
                         }
